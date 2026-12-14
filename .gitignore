@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+.env
+.pytest_cache/
+# данные пользователей и веса в git не кладём
+data/*
+!data/.gitkeep
+*.zip
+models/
+submissions/
+baseline/*.csv
+reports/*.csv

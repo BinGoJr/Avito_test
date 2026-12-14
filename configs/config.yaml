@@ -1,0 +1,28 @@
+data:
+  train: data/train.csv
+  val: data/val.csv
+  test: data/test.csv
+
+model:
+  name: deepvk/RuModernBERT-base      # Apache 2.0
+  revision: patched-tokenizer         # ветка с исправленным токенизатором
+  max_length: 512
+  stride: 128                         # перекрытие окон в длинных диалогах
+
+train:
+  epochs: 4
+  batch_size: 16                     
+  learning_rate: 3.0e-5
+  weight_decay: 0.01
+  warmup_share: 0.1
+  grad_clip: 1.0
+  seed: 42
+
+inference:
+  batch_size: 64
+  min_token_score: 0.15               # токены слабее в кандидаты не попадают
+  threshold_grid: [0.2, 0.96, 0.025]  # начало, конец, шаг
+
+output:
+  model_dir: models/rumodernbert-base
+  submission: submissions/answer.csv
